@@ -1,0 +1,6 @@
+{
+  "name": "TRY OUT TKA SD — CBT Mandiri",
+  "description": "Platform simulasi ujian berbasis komputer (CBT) terpadu untuk Tes Kemampuan Akademik SD dengan multi-mapel, mode layar penuh, rekap nilai PDF/Excel, dan sertifikat SHTKA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

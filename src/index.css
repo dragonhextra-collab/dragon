@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mode Exam Browser: layar penuh & cegah seleksi teks berlebih saat ujian */
+body.exam-fullscreen-active {
+  min-height: 100vh;
+  width: 100vw;
+}
+
+body.exam-lockdown .exam-surface {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.exam-lockdown .exam-surface textarea,
+body.exam-lockdown .exam-surface input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Pengaturan cetak laporan, kartu login, dan sertifikat SHTKA */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+#print-area {
+  display: none;
+}
+
+@media print {
+  body.is-printing #root > *:not(#print-area) {
+    display: none !important;
+  }
+  body.is-printing #print-area {
+    display: block !important;
+    background: #ffffff;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+.cert-sheet {
+  position: relative;
+  background: #ffffff;
+  color: #1e293b;
+  padding: 20px 26px;
+  border: 2px solid #94a3b8;
+  box-sizing: border-box;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.cert-frame-inner {
+  border: 1.5px solid #cbd5e1;
+  padding: 18px 24px 22px;
+  position: relative;
+  background:
+    radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.22) 0, rgba(148, 163, 184, 0.22) 22px, transparent 23px),
+    radial-gradient(circle at 100% 0, rgba(148, 163, 184, 0.22) 0, rgba(148, 163, 184, 0.22) 22px, transparent 23px),
+    radial-gradient(circle at 0 100%, rgba(148, 163, 184, 0.22) 0, rgba(148, 163, 184, 0.22) 22px, transparent 23px),
+    radial-gradient(circle at 100% 100%, rgba(148, 163, 184, 0.22) 0, rgba(148, 163, 184, 0.22) 22px, transparent 23px);
+}
